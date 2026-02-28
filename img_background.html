@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            background:#f3fbff ;
+        }
+        .img-box{
+            width: 60%;
+            margin: auto;
+            line-height: 0;
+            background-image: url(background.jpg);
+            overflow: hidden;
+            position: relative;
+        }
+        .img-wrap{
+            position: absolute;
+            top: 0;
+            left: 0;
+          
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="img-box">
+            <img src="car1.png" alt="" width="100%">
+            <div class="img-wrap">
+                <img src="car.webp" alt="" id="original">
+            </div>
+        </div>
+    </div>
+    <script>
+    var img_box = document.querySelector(".img-box");
+var img_wrap = document.querySelector(".img-wrap");
+var original = document.querySelector("#original");
+
+img_box.onmousemove = function (e) {
+    var leftspace = img_box.offsetLeft;
+    var boxWidth = (e.pageX - leftspace) + "px";
+    img_wrap.style.width = boxWidth;
+};
+
+    </script>
+    
+</body>
+</html>

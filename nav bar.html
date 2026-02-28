@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>nav bar</title>
+  <style>
+    body{
+      width: 100%;
+      height: 100vh;
+      font-family: callibri,sans-serif;
+      margin:0;
+      position: relative;
+    }
+    header{
+      background:linear-gradient(180deg,black,lightgray);
+      padding: 10px;
+      color: whitesmoke;
+
+    }
+    nav{
+      background-color: gray;
+      padding: 5px;
+      font-size: 20px;
+    }
+    nav a{
+      text-decoration: none;
+      display: inline-block;
+      padding: 10px 20px;
+      color: whitesmoke;
+    }
+    nav .Login{
+      margin-left: 300px ;
+    }
+    nav a:hover{
+      background-color: lightgray;
+      color: black;
+    }
+    .loginface{
+      
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 350px;
+      height: 200px;
+      border: 2px solid black;
+      text-align: center;
+      /* display: none; */
+      position: relative;
+    }
+    .loginface form input{
+      width: 330px;
+      height:30px ;
+      margin-bottom: 10px;
+
+    }
+    .loginface form .submit{
+      width: 350px;
+      height: 40px;
+      background-color: chocolate;
+      color: #fff;
+      font-weight: 600;
+     
+
+    }
+    .loginface p{
+        position: absolute;
+        top:0;
+        right: 3px;
+    }
+    .Login{
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+
+    }
+    .details{
+      width: 250px;
+      height: 100px;
+      background-color: rgb(228, 226, 226);
+
+
+    }
+
+    .box{
+      width: 200px;
+      height: 200px;
+      border: 1px solid black;
+    }
+    .apple{
+      display: none;
+    }
+    
+    
+  </style>
+</head>
+<body>
+<header>
+  <h2>vishnu institute of technologies</h2>
+
+</header>
+<nav class="nav">
+  <!-- <a href="#"  class="home" onclick="change()" ondblclick="normal()">Change</a>
+  <a href="#" onmousemove="elehover(this)" onmouseout="eleout(this)">About</a> -->
+  <a href="#"  class="home">Change</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+  <a href="#">address</a>
+  <a href="#">experience</a>
+  <a href="#">data</a>
+  <a href="#">details</a>
+  
+</nav>
+<a href="#" class="Login" onclick="showlogin()">Login</a>
+<button class="openNav">open nav</button>
+<button class="clossNav">close nav</button>
+<div class="loginface">
+     <p>close</p>
+     <h3>Login</h3>
+
+     <form action="" class="mainForm">
+     
+      <input type="text" class="name" placeholder="Enter Your name"><br>
+      <input type="password" class="password" placeholder="Enter Your password"><br>
+      <input type="submit" placeholder="Submit" class="submit">
+      
+     </form>
+
+</div>
+<div class="details">
+  <b>ser details:</b>
+  <h2 class="inDetails" style="color: blue;"></h2>
+</div>
+
+<select name="" id="myColor">
+    <option value="red">red</option>
+    <option value="green">green</option>
+    <option value="pink">pink</option>
+</select>
+<div class="box">
+         
+</div>
+
+
+<script src="complexdata.js"></script>
+</body>
+</html>

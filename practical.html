@@ -1,0 +1,186 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0px;
+            box-sizing: border-box;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+        .qizz1{
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            width: 500px;
+            height: 250px;
+          
+        }
+        .options{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        button{
+            width: 400px;
+            height: 35px;
+            border: 2px solid black;
+            border-radius: 6px;
+            margin: 10px 0 10px 0;
+        }
+        .correct{
+            background-color:#9aeabc;
+        }
+        .iscorrect{
+            background-color: #ff9393;
+        }
+        button:hover:not([disabled]){
+            background-color: black;
+            color: #fff;
+            transition: all 0.3s ease;
+
+        }
+        button:disabled{
+            cursor: no-drop;
+        }
+       
+    </style>
+</head>
+<body>
+    
+     <div class="qizz1">
+        <h1>Simple Quizz</h1>
+        <h2 class="QuestionName">question</h2>
+        <div class="options">
+            <button class="btn" >Answer</button>
+            <button class="btn">Answer</button>
+            <button class="btn">Answer</button>
+            <button class="btn">Answer</button>
+        </div>
+        <button class="forward">Next</button>
+    </div> 
+     
+    
+    <script>
+      const questions=[
+        {
+            question:"Which is the largest animal in world",
+            answer: [
+                {text:"shark",correct:false},
+                {text:"Blue Wheal",correct:true},
+                {text:"lion" ,correct:false},
+                {text:"elephant",correct:false}
+            ]
+        },
+        {
+            question:"Which is the largest city in the World",
+            answer: [
+                {text:"New York",correct:false},
+                {text:"india",correct:true},
+                {text:"newzland",correct:false},
+                {text:"Norway",correct:false}
+            ]
+        }                  
+    
+      ]
+      const questionName=document.querySelector(".QuestionName") 
+      const nextButonn=document.querySelector(".forward")
+      const answer=document.querySelector(".options")
+
+
+
+
+      let curentQuestionIndex=0
+      let score=0
+      function startQuizz(){
+         curentQuestionIndex=0
+         score=0
+        
+        showQuestion()
+      }
+      function showQuestion()
+      {
+         resetState()
+        let currentQuestion=questions[curentQuestionIndex]
+        let questionNo=curentQuestionIndex+1
+        questionName.innerHTML=questionNo+"."+currentQuestion.question
+
+        currentQuestion.answer.forEach(element => {
+            const button=document.createElement("button")
+            button.innerHTML=element.text
+            answer.appendChild(button)
+            if(element.correct)
+            {
+                button.dataset.correct=element.correct
+                // console.log(button.correct)
+            }
+            
+            button.addEventListener("click",selectAnswer)
+              
+        });
+      }
+
+      function resetState(){
+            nextButonn.style.display="none"
+            while(answer.firstChild){
+                answer.removeChild(answer.firstChild)
+            }
+      }
+        function selectAnswer(e){
+            const selectedBtn=e.target
+            const isCorrect =selectedBtn.dataset.correct==="true";
+            if(isCorrect){
+                selectedBtn.classList.add("correct")
+                score++;
+            }
+            else{
+                selectedBtn.classList.add("iscorrect")
+            }
+             Array.from(answer.children).forEach(button =>{
+            if(button.dataset.correct==="true"){
+                button.classList.add("correct")
+        }
+        button.disabled= true;
+        })
+
+        nextButonn.style.display ="block"
+        }
+         function showScror(){
+            resetState();
+            questionName.innerHTML=`You scored ${score} out of ${questions.length}`
+            nextButonn.style.display ="block"
+            nextButonn.innerHTML="Play Again"
+
+        }
+        function handleNextButton(){
+            curentQuestionIndex++;
+            if(curentQuestionIndex<questions.length){
+                showQuestion();
+            }
+            else{
+                showScror();
+            }
+        }
+
+
+        nextButonn.addEventListener("click",()=>{
+            if(curentQuestionIndex<questions.length){
+                handleNextButton();
+            }
+            else{
+                startQuizz();
+            }
+        })
+       
+       
+      startQuizz()
+    </script>
+
+</body>
+</html> -->

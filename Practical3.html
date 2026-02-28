@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div class="text">
+        <h1>Get Large Number</h1>
+        <input type="text" placeholder="Enter the text........." class="input">
+        <br>
+        <button onclick=" getLargeNum()">get Large Number</button>
+        <br>
+        <p class="result"></p>
+
+    </div>
+    <script>
+        function getLargeNum(){
+            const inputValue=document.querySelector(".input").value
+            const Large=inputValue.split(",").map(Number)
+            const max=Math.max(...Large)//'...' is called spread operator is used to pass array elements individually
+            document.querySelector(".result").textContent="Large Number:"+max
+        }
+    </script>
+</body>
+</html>

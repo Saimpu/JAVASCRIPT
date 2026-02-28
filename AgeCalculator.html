@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+ 
+        input{
+            flex: 1;
+            margin-right: 20px;
+            padding: 14px 20px;
+            border: 0;
+            outline: 0;
+            font-size: 18px;
+            border-radius: 5px;
+            position: relative;
+        }
+       div input::-webkit-calender-picker-indicator{
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: auto;
+            height: auto;
+            position: absolute;
+            background-position:calc(100%-10px) ;
+            background-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Age Calculator</h1>
+    <div>
+        <!-- <h1>JavaScript Age Calculator</h1> -->
+        <input type="date" class="input">
+        <button onclick="Calculate()">Calculate</button>
+      
+    </div>
+      <p class="output"></p>
+    <script>
+        const input= document.querySelector(".input")
+        const output=document.querySelector(".output")
+        input.max =new Date().toISOString().split("T")[0]
+        function Calculate(){
+            let birthDate=new Date(input.value);
+            let d1=birthDate.getDate()
+            let d2=birthDate.getMonth()
+            let d3=birthDate.getFullYear()
+            let present=new Date()
+            let d4=present.getDate()
+            let d5=present.getMonth()
+            let d6=present.getFullYear()
+            const daysInMonth=new Date(d3,d2+1,0).getDate()
+            let bd=parseInt(daysInMonth)-parseInt(d1)
+            let bm=parseInt(d5)-parseInt(d2)
+            let by=parseInt(d6)-parseInt(d3)
+            const daysInMonth1=new Date(d6,d5+1,0).getDate()
+            let pd=parseInt(daysInMonth1)-parseInt(d4)
+              let pd1=parseInt(daysInMonth)-bd
+                pd=pd+pd1
+
+                if (bd < 0) {
+                bm--;
+                bd+= new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            if (bm< 0) {
+                by--;
+                bm+= 12;
+            }
+
+            output.textContent = `You are ${by} years, ${bm} months, and ${bd} days old.`;
+
+
+        }
+    
+   
+
+    
+        // const input = document.querySelector(".input");
+        // const output = document.querySelector(".output");
+
+        // // Prevent selecting future dates
+        // input.max = new Date().toISOString().split("T")[0];
+
+        // function calculateAge() {
+        //     const birthDate = new Date(input.value);
+
+        //     if (!input.value) {
+        //         output.textContent = "Please select a date.";
+        //         return;
+        //     }
+
+            // const today = new Date();
+            // let years = today.getFullYear() - birthDate.getFullYear();
+            // let months = today.getMonth() - birthDate.getMonth();
+            // let days = today.getDate() - birthDate.getDate();
+
+            // Adjust if the birthday hasn't happened yet this year
+  
+
+
+    </script>
+</body>
+</html>
